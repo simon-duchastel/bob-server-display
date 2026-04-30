@@ -1,0 +1,14 @@
+[Unit]
+Description=Bob Display Application
+After=sway.service
+Requires=sway.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/bob-server-config/stacks/bob-machine/bob-display
+ExecStart=/usr/bin/docker compose up
+ExecStop=/usr/bin/docker compose down
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

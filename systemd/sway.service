@@ -1,0 +1,16 @@
+[Unit]
+Description=Sway Wayland Compositor for Bob Display
+After=graphical-session-pre.target
+Wants=graphical-session-pre.target
+
+[Service]
+Type=simple
+Environment=XDG_SESSION_TYPE=wayland
+Environment=XDG_CURRENT_DESKTOP=sway
+Environment=WLR_BACKENDS=drm
+Environment=WLR_LIBINPUT_NO_DEVICES=1
+ExecStart=/usr/bin/sway
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
