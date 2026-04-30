@@ -11,13 +11,17 @@ FROM debian:bookworm-slim
 RUN apt-get update && apt-get install -y \
     libwayland-client0 \
     libxkbcommon0 \
+    libgl1-mesa-dri \
+    libgl1-mesa-glx \
+    libgles2-mesa \
     mesa-vulkan-drivers \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 COPY --from=builder /app/target/release/bob-display /usr/local/bin/bob-display
 
-ENV WGPU_BACKEND=vulkan
+# Use OpenGL for Pi 5 compatibility (vulkan optional if available)
+ENV WGPU_BACKEND=gl
 ENV ICED_BACKEND=wgpu
 
 ENTRYPOINT ["bob-display"]
